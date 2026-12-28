@@ -1,0 +1,24 @@
+name: quanlyluong-docker
+
+services:
+  laravel.test:
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:8000:80"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      APP_KEY: ${APP_KEY:-}
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /data/database.sqlite
+      CACHE_STORE: file
+      SESSION_DRIVER: file
+      QUEUE_CONNECTION: sync
+    volumes:
+      - sqlite_data:/data
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:
